@@ -2,10 +2,78 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
 <title>ScamShield AI - Scam &amp; Phishing Checker</title>
-<link rel="stylesheet" href="css/styles.css">
+<style>:root{--bg:#0a0f24;--bg2:#101a3d;--ink:#e8ecff;--mut:#9aa6d1;--line:rgba(255,255,255,.12);--glass:rgba(255,255,255,.06);--g:linear-gradient(135deg,#3b82f6,#8b5cf6);--safe:#22c55e;--warn:#f59e0b;--bad:#ef4444}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:15px/1.55 "Segoe UI",Inter,system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg);min-height:100vh;display:flex}
+.orbs{position:fixed;inset:0;z-index:-1;background:radial-gradient(600px 400px at 85% -5%,rgba(139,92,246,.35),transparent),radial-gradient(500px 400px at -5% 90%,rgba(59,130,246,.3),transparent),var(--bg)}
+.side{width:250px;flex:none;position:sticky;top:0;height:100vh;padding:22px 16px;display:flex;flex-direction:column;gap:22px;background:rgba(10,15,36,.6);backdrop-filter:blur(14px);border-right:1px solid var(--line)}
+.brand{display:flex;gap:12px;align-items:center}.brand small{display:block;color:var(--mut);font-size:12px}.brand b{font-size:17px}
+.logo{width:40px;height:40px;border-radius:12px;background:var(--g);display:grid;place-items:center;box-shadow:0 6px 24px rgba(99,102,241,.5)}
+.logo svg{width:22px;height:22px}
+nav{display:flex;flex-direction:column;gap:4px}
+nav button{display:flex;gap:12px;align-items:center;padding:11px 14px;border:0;border-radius:12px;background:none;color:var(--mut);font:inherit;cursor:pointer;text-align:left;transition:.2s}
+nav button:hover{background:var(--glass);color:var(--ink)}
+nav button.on{background:var(--g);color:#fff;box-shadow:0 6px 20px rgba(99,102,241,.35)}
+.ic{width:20px;height:20px;flex:none}
+.side-note{margin-top:auto;font-size:12px;color:var(--mut)}
+main{flex:1;min-width:0;padding:26px clamp(16px,3vw,40px) 60px;max-width:1150px}
+.notice{padding:10px 14px;border-radius:12px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.35);color:#fde7b0;font-size:13.5px;margin-bottom:22px}
+.view{display:none}.view.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(24px,3.4vw,34px);line-height:1.2;margin-bottom:6px}h2{font-size:18px;margin-bottom:6px}
+.sub{color:var(--mut);margin-bottom:18px;max-width:70ch}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:20px;backdrop-filter:blur(12px);box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin-bottom:16px}.two{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-bottom:16px}
+.stat{display:flex;gap:14px;align-items:center}.stat .ic{width:42px;height:42px;padding:10px;border-radius:12px}
+.stat b{font-size:30px;line-height:1;display:block}.stat span{color:var(--mut);font-size:13px}
+.c-all{background:rgba(99,102,241,.2);color:#a5b4fc}.c-safe{background:rgba(34,197,94,.18);color:var(--safe)}.c-sus{background:rgba(245,158,11,.18);color:var(--warn)}.c-bad{background:rgba(239,68,68,.18);color:var(--bad)}
+textarea,input[type=text]{width:100%;padding:14px;border-radius:12px;border:1px solid var(--line);background:rgba(5,9,25,.6);color:var(--ink);font:inherit;resize:vertical;transition:.2s}
+textarea{min-height:140px}
+textarea:focus,input:focus,button:focus-visible{outline:2px solid #818cf8;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.btn{padding:11px 22px;border-radius:12px;border:1px solid var(--line);background:var(--glass);color:var(--ink);font:inherit;font-weight:600;cursor:pointer;transition:.2s}
+.btn:hover{transform:translateY(-1px);background:rgba(255,255,255,.12)}.btn.pri{background:var(--g);border:0;box-shadow:0 8px 24px rgba(99,102,241,.4)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.chip{padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
+.chip:hover{background:var(--glass)}.chip.Safe{border-color:var(--safe)}.chip.Suspicious{border-color:var(--warn)}.chip.High{border-color:var(--bad)}
+.label{color:var(--mut);font-size:13px}
+.result{margin-top:18px}
+.err{padding:12px 16px;border-radius:12px;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.4);color:#fecaca}
+.load{display:flex;gap:16px;align-items:center;padding:26px}
+.spin{width:34px;height:34px;border-radius:50%;border:4px solid rgba(255,255,255,.15);border-top-color:#8b5cf6;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.verdict{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.gauge{width:140px;height:140px;position:relative;flex:none}.gauge svg{transform:rotate(-90deg)}
+.gauge circle{fill:none;stroke-width:12;stroke-linecap:round}.gauge .bg{stroke:rgba(255,255,255,.1)}
+.gauge .fg{transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1)}
+.gauge div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.gauge b{font-size:34px;line-height:1}.gauge span{font-size:12px;color:var(--mut)}
+.badge{display:inline-block;padding:4px 14px;border-radius:99px;font-weight:700;font-size:14px}
+.badge.SAFE{background:rgba(34,197,94,.18);color:var(--safe)}.badge.SUSPICIOUS{background:rgba(245,158,11,.18);color:var(--warn)}.badge.HIGH{background:rgba(239,68,68,.18);color:var(--bad)}
+.ind{list-style:none;padding:0;display:grid;gap:10px;margin-top:10px}
+.ind li{padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.ind .h{display:flex;justify-content:space-between;gap:10px;font-weight:600}.ind .w{color:#c4b5fd;white-space:nowrap}
+.ind p{color:var(--mut);font-size:13.5px}.bar{height:5px;border-radius:9px;background:rgba(255,255,255,.08);margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g)}
+.quote{padding:14px;border-radius:12px;background:rgba(5,9,25,.6);border:1px solid var(--line);white-space:pre-wrap;word-break:break-word;margin-top:10px}
+mark{background:rgba(245,158,11,.3);color:#fff;border-radius:4px;padding:0 3px;border-bottom:2px solid var(--warn)}
+.recs{padding-left:20px;display:grid;gap:6px;margin-top:8px}
+.disc{margin-top:14px;font-size:13px;color:var(--mut);border-top:1px solid var(--line);padding-top:12px}
+.res-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin-top:16px}
+.donut{display:flex;gap:20px;align-items:center;flex-wrap:wrap}.donut svg{width:150px;height:150px;transform:rotate(-90deg)}.donut circle{fill:none;stroke-width:18}
+.leg{display:grid;gap:6px;font-size:14px}.leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+.hbar{display:grid;grid-template-columns:60px 1fr 28px;gap:10px;align-items:center;margin:10px 0;font-size:14px}.hbar div{height:10px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}.hbar i{display:block;height:100%;background:var(--g);transition:width .8s}
+.act{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.act:last-child{border:0}.act .t{flex:1;min-width:0}.act .t div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.act small{color:var(--mut)}
+.empty{color:var(--mut);text-align:center;padding:24px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);font-size:14px}th{color:var(--mut);font-weight:600}td.p{max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tips{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}.tips li{margin:6px 0 0 18px}.tips .ic{width:38px;height:38px;padding:9px;border-radius:12px;background:var(--g);margin-bottom:10px}
+#toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,30px);background:#1e2a5a;border:1px solid var(--line);padding:11px 20px;border-radius:12px;opacity:0;pointer-events:none;transition:.3s;z-index:9}#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:860px){body{display:block}.side{position:sticky;z-index:5;width:auto;height:auto;flex-direction:row;align-items:center;gap:10px;padding:10px 12px;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}.brand small,.side-note{display:none}nav{flex-direction:row}nav button{padding:9px 12px;white-space:nowrap}.res-grid{grid-template-columns:1fr}
+ table,tbody,tr,td{display:block}thead{display:none}tr{padding:10px 0;border-bottom:1px solid var(--line)}td{border:0;padding:3px 0}td.p{max-width:none;white-space:normal}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 <div class="orbs" aria-hidden="true"></div>
@@ -24,7 +92,274 @@
   <section id="view-tips" class="view"></section>
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
-<script src="js/engine.js"></script>
-<script src="js/app.js"></script>
+<script>/* ScamShield AI - transparent rule-based analysis engine.
+   Pure functions, no network access, no DOM. Nothing is ever fetched or opened. */
+(function (root) {
+  'use strict';
+  const SHORT = ['bit.ly','tinyurl.com','t.co','goo.gl','is.gd','cutt.ly','rb.gy','ow.ly','shorturl.at','tiny.cc','rebrand.ly'];
+  const TLDS = ['xyz','top','click','tk','ml','gq','cf','work','zip','link','icu','monster','buzz'];
+  const BRANDS = { paytm:'paytm.com', phonepe:'phonepe.com', gpay:'pay.google.com', sbi:'sbi.co.in', hdfc:'hdfcbank.com',
+    icici:'icicibank.com', amazon:'amazon.in', paypal:'paypal.com', netflix:'netflix.com', irctc:'irctc.co.in', google:'google.com', microsoft:'microsoft.com' };
+  const KW = ['login','verify','kyc','secure','update','account','bank','wallet','reward','claim','refund','suspend','confirm','otp','free','gift','prize','password'];
+  const classify = s => (s >= 55 ? 'HIGH RISK' : s >= 25 ? 'SUSPICIOUS' : 'SAFE');
+  const DISCLAIMER = 'This is a preliminary indicator from simple rules, not a verified AI prediction or proof of fraud. A low score is never a guarantee of safety.';
+
+  function recs(cls, tips) {
+    const base = cls === 'HIGH RISK'
+      ? ['Do not click links, call numbers or reply to this content.', 'Contact the company only through its official app or the number printed on your card.']
+      : cls === 'SUSPICIOUS'
+      ? ['Pause and verify before acting. Do not click links yet.', 'Check the sender through an official channel you already trust.']
+      : ['No known warning signs were found, but stay careful.', 'If anything still feels odd, verify through an official channel.'];
+    return base.concat([...new Set(tips)], ['Never share OTPs, UPI PINs, passwords or card details with anyone.']);
+  }
+
+  function analyzeURL(raw) {
+    raw = (raw || '').trim();
+    if (!raw) return { error: 'Please enter a URL to analyze.' };
+    if (raw.length > 2000) return { error: 'That URL is too long (maximum 2000 characters).' };
+    if (/\s/.test(raw)) return { error: 'A URL cannot contain spaces. Paste one link at a time.' };
+    if (/^(javascript|data|file|ftp|vbscript):/i.test(raw)) return { error: 'Only http:// and https:// links can be analyzed.' };
+    const hasScheme = /^https?:\/\//i.test(raw);
+    let u;
+    try { u = new URL(hasScheme ? raw : 'http://' + raw); } catch (e) { return { error: 'This does not look like a valid URL. Example: https://example.com/page' }; }
+    const host = u.hostname.toLowerCase();
+    if (!host.includes('.') && !host.startsWith('[')) return { error: 'This does not look like a valid web address (no domain found).' };
+    const ind = [];
+    const add = (id, label, weight, detail, tip) => ind.push({ id, label, weight, detail, tip });
+    const tokens = host.split(/[.-]/);
+    if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host) || host.startsWith('[')) add('ip', 'IP address instead of a domain name', 30, 'Genuine services almost always use a domain name, not a raw IP address.', 'Never enter details on a site that uses a raw IP address.');
+    if (SHORT.includes(host)) add('short', 'URL shortener', 20, 'Shortened links hide the real destination.', 'Ask the sender for the full link before trusting a shortened one.');
+    if (hasScheme && u.protocol === 'http:') add('http', 'Not using HTTPS', 10, 'The connection is not encrypted. Note that HTTPS alone does not make a site safe.', 'Avoid entering any personal data on non-HTTPS pages.');
+    if (/@/.test(u.href.replace(/^https?:\/\//i, '').split('/')[0]) || /@/.test(raw.replace(/^https?:\/\//i, '').split('/')[0])) add('at', 'Contains an @ symbol before the domain', 20, 'Text before @ can disguise the real destination.', '');
+    if (host.includes('xn--') || /[^\x00-\x7F]/.test(raw)) add('uni', 'Unusual or look-alike characters', 25, 'Non-standard characters can imitate well-known domains.', 'Type the official website address yourself instead.');
+    const subs = host.split('.').length - 2;
+    if (subs >= 3) add('sub', 'Many subdomains (' + subs + ')', 10, 'Long subdomain chains are used to make fake pages look official.', '');
+    if ((host.match(/-/g) || []).length >= 2) add('hyph', 'Several hyphens in the domain', 10, 'Domains like "bank-kyc-update" are common in scam sites.', '');
+    const tld = host.split('.').pop();
+    if (TLDS.includes(tld)) add('tld', 'Domain ending ".' + tld + '" is often abused', 15, 'Some cheap domain endings are frequently used in scam campaigns.', '');
+    const hit = KW.filter(k => (host + u.pathname).toLowerCase().includes(k));
+    if (hit.length) add('kw', 'Suspicious keywords: ' + hit.slice(0, 5).join(', '), Math.min(32, hit.length * 8), 'Words that pressure you to log in, verify or claim something.', 'Be careful with links that ask you to verify, update or claim.');
+    for (const b in BRANDS) {
+      const d = BRANDS[b];
+      if (tokens.some(t => t === b || (b.length > 4 && t.includes(b))) && !(host === d || host.endsWith('.' + d) || (b === 'amazon' && /(^|\.)amazon\.(com|in)$/.test(host)))) {
+        add('brand', 'Possible impersonation of "' + b + '"', 30, 'The name appears in the domain, but the domain is not the official ' + d + '.', 'Open the official app or type the official address yourself.'); break;
+      }
+    }
+    if (raw.length > 75) add('len', 'Very long URL', 5, 'Long links can bury the real destination.', '');
+    const score = Math.min(100, ind.reduce((a, i) => a + i.weight, 0));
+    const cls = classify(score);
+    return { type: 'url', score, cls, host, indicators: ind, recs: recs(cls, ind.map(i => i.tip).filter(Boolean)), disclaimer: DISCLAIMER };
+  }
+
+  const RULES = [
+    { id:'urgency', cat:'Urgency', w:18, re:/\b(urgent(ly)?|immediately|right away|act now|asap|last chance|final notice|expires? (today|soon|in)|within \d+\s*(hours?|hrs?|minutes?|mins?)|today only)\b/gi, detail:'Scammers rush you so you act before thinking.', tip:'Real organisations rarely demand action within minutes.' },
+    { id:'threat', cat:'Threat', w:15, re:/\b(account|card|sim|number|service)\b.{0,25}\b(blocked|suspended|closed|deactivated|terminated|locked)\b|legal action|arrest|penalty/gi, detail:'Threats of blocking or punishment create fear.', tip:'Call the official helpline yourself to check any account threat.' },
+    { id:'reward', cat:'Fake reward', w:25, re:/\b(congratulations|you('ve| have)? (won|been selected)|winner|lottery|prize|cashback|reward points?|free gift|claim (now|your|reward)|lucky draw)\b/gi, detail:'Unexpected prizes are a classic bait.', tip:'You cannot win a contest you never entered.' },
+    { id:'otp', cat:'OTP / PIN request', w:30, re:/\b(share|send|tell|give|enter|provide|forward|read out)\b.{0,30}\b(otp|pin|cvv|password|passcode)\b|\b(otp|pin|cvv|passcode)\b.{0,15}\b(share|send|tell|provide)\b/gi, detail:'Asking for an OTP, PIN or password is a major red flag.', tip:'No bank or UPI app will ever ask for your OTP or PIN.' },
+    { id:'pay', cat:'Payment demand', w:22, re:/\b(pay|send|transfer|deposit|remit)\b.{0,30}(₹|rs\.?\s?\d|inr|\$|fee|upi|amount|charges)|processing fee|registration fee|upi (id|pin)|collect request|scan (the )?qr|refund/gi, detail:'Requests to pay a fee, send money or approve a UPI collect request.', tip:'You never need to enter a UPI PIN to receive money.' },
+    { id:'imp', cat:'Impersonation', w:15, re:/\b(sbi|hdfc|icici|axis bank|paytm|phonepe|gpay|google pay|amazon|flipkart|income tax|rbi|irctc|customer care|support team|helpdesk|kyc|police|cbi|courier|fedex|dhl|microsoft|bank)\b/gi, detail:'Mentions a trusted brand or authority. Scammers pretend to be them.', tip:'Check the sender through the official app or website.' },
+    { id:'sens', cat:'Sensitive info request', w:25, re:/\b(password|card number|cvv|aadhaar|pan (card|number)|account number|bank details|login (details|credentials)|verify your (identity|account|details)|confirm your (identity|account|details)|security question)\b/gi, detail:'Asks for private or account information.', tip:'Legitimate companies do not ask for passwords or card details by message.' },
+    { id:'greet', cat:'Generic greeting', w:10, only:'email', re:/\bdear (customer|user|member|account holder|sir|madam|valued)\b/gi, detail:'Impersonal greetings are common in mass phishing.', tip:'' },
+    { id:'attach', cat:'Risky attachment', w:8, only:'email', re:/\b(see|open|download|view)\b.{0,15}\b(attached|attachment|invoice|document)\b|\.(exe|zip|scr|apk)\b/gi, detail:'Unexpected attachments can carry malware.', tip:'Do not open unexpected attachments.' },
+    { id:'click', cat:'Click prompt', w:8, re:/\b(click|tap|open) (here|the link|below)\b|\bclick (on )?the link\b/gi, detail:'Pushes you to click straight away.', tip:'' }
+  ];
+  const URLRE = /(https?:\/\/[^\s<>"')]+|www\.[^\s<>"')]+|\b(?:bit\.ly|tinyurl\.com|t\.co|cutt\.ly|rb\.gy|is\.gd)\/\S+)/gi;
+
+  function analyzeText(text, type) {
+    text = (text || '').trim();
+    if (!text) return { error: 'Please paste the ' + (type === 'email' ? 'email' : 'SMS') + ' text to analyze.' };
+    if (text.length < 10) return { error: 'The text is too short to analyze. Paste the full message.' };
+    if (text.length > 5000) return { error: 'The text is too long (maximum 5000 characters).' };
+    const neutral = text.replace(/\b(do not|don't|never|not)\s+(share|disclose|give|tell)[^.\n]*/gi, m => ' '.repeat(m.length));
+    const ind = [], ranges = [], tips = [];
+    for (const r of RULES) {
+      if (r.only && r.only !== type) continue;
+      const re = new RegExp(r.re.source, 'gi'); let m, found = [];
+      while ((m = re.exec(neutral))) { found.push(m[0]); ranges.push([m.index, m.index + m[0].length, r.cat]); if (m[0].length === 0) re.lastIndex++; }
+      if (found.length) { ind.push({ id: r.id, label: r.cat, weight: r.w, detail: r.detail, matches: [...new Set(found.map(s => s.trim()))].slice(0, 4) }); if (r.tip) tips.push(r.tip); }
+    }
+    let m; const links = [];
+    const lre = new RegExp(URLRE.source, 'gi');
+    while ((m = lre.exec(text))) { const l = m[0].replace(/[.,;!?]+$/, ''); links.push(l); ranges.push([m.index, m.index + l.length, 'Link']); }
+    let worst = null;
+    for (const l of links) { const r = analyzeURL(l); if (!r.error && (!worst || r.score > worst.score)) worst = r; }
+    if (worst) {
+      ind.push({ id: 'link', label: 'Contains a link' + (worst.score >= 25 ? ' that looks suspicious' : ''), weight: 5 + Math.min(25, Math.round(worst.score * 0.5)),
+        detail: worst.indicators.length ? 'Link checks: ' + worst.indicators.map(i => i.label).join('; ') + '.' : 'No known warning signs in the link itself.', matches: links.slice(0, 3) });
+      tips.push('Do not tap links in unexpected messages. Type the official address yourself.');
+    }
+    let score = ind.reduce((a, i) => a + i.weight, 0);
+    if (ind.length >= 4) { score += 10; ind.push({ id: 'combo', label: 'Several warning signs together', weight: 10, detail: 'Multiple red flags in one message are a stronger signal.', matches: [] }); }
+    score = Math.min(100, score);
+    const cls = classify(score);
+    return { type, score, cls, indicators: ind, recs: recs(cls, tips), highlighted: highlight(text, ranges), disclaimer: DISCLAIMER };
+  }
+
+  function esc(s) { return s.replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c])); }
+  function highlight(text, ranges) {
+    const rs = ranges.slice().sort((a, b) => a[0] - b[0]), out = []; let pos = 0;
+    for (const [s, e, label] of rs) {
+      if (s < pos) continue;
+      out.push(esc(text.slice(pos, s)), '<mark title="' + esc(label) + '">' + esc(text.slice(s, e)) + '</mark>'); pos = e;
+    }
+    out.push(esc(text.slice(pos))); return out.join('');
+  }
+
+  const SAMPLES = {
+    url: [
+      { name: 'Safe', text: 'https://www.wikipedia.org' },
+      { name: 'Suspicious', text: 'http://secure-bankverify.example/login' },
+      { name: 'High risk', text: 'http://paytm-kyc-update.top/login' }
+    ],
+    sms: [
+      { name: 'Safe', text: 'Hi, your order #1234 will be delivered tomorrow between 2 and 5 PM. Thanks for shopping with us.' },
+      { name: 'Suspicious', text: 'Congratulations! You have won a cashback reward. Claim now.' },
+      { name: 'High risk', text: 'URGENT: Your account will be blocked today. Update KYC at http://bank-kyc.example' }
+    ],
+    email: [
+      { name: 'Safe', text: 'Hi team, the project meeting is moved to 3 PM tomorrow. The agenda is in the calendar invite. Thanks, Priya' },
+      { name: 'Suspicious', text: 'Dear customer, your Amazon order needs attention. Please confirm your details to avoid delay.' },
+      { name: 'High risk', text: 'Dear user, URGENT: your bank account will be suspended within 24 hours. Verify your identity and share your password and card number at http://sbi-secure-login.top/verify' }
+    ]
+  };
+  root.Engine = { analyzeURL, analyzeText, classify, SAMPLES, esc };
+  if (typeof module !== 'undefined') module.exports = root.Engine;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>(function () {
+  'use strict';
+  const E = window.Engine, $ = (s, r = document) => r.querySelector(s), esc = E.esc;
+  const KEY = 'scamshield_history_v1';
+  const P = { dash:'<path d="M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z"/>', url:'<path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>', sms:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>', email:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>', history:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', tips:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10c1 1 1 2 1 3h6c0-1 0-2 1-3a6 6 0 0 0-4-10z"/>', shield:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>', alert:'<path d="M12 3 2 20h20zM12 10v4M12 17v.5"/>', stop:'<circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/>', scan:'<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/>' };
+  const ic = n => '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + P[n] + '</svg>';
+  const NAV = [['dashboard','Dashboard','dash'],['url','URL Scanner','url'],['sms','SMS Scanner','sms'],['email','Email Scanner','email'],['history','Scan History','history'],['tips','Security Tips','tips']];
+  const CFG = {
+    url: { title:'URL Scanner', sub:'Paste a link you are unsure about. The link is only read as text. It is never opened or contacted.', ph:'https://example.com/login' },
+    sms: { title:'SMS Scanner', sub:'Paste a suspicious text message to check for urgency, fake rewards, OTP requests and risky links.', ph:'Paste the SMS here...' },
+    email:{ title:'Email Scanner', sub:'Paste the email body to check for phishing language, impersonation and requests for sensitive data.', ph:'Paste the email text here...' }
+  };
+  const color = c => c === 'SAFE' ? '#22c55e' : c === 'SUSPICIOUS' ? '#f59e0b' : '#ef4444';
+  const bcls = c => c === 'HIGH RISK' ? 'HIGH' : c;
+  const store = {
+    get() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } },
+    set(a) { try { localStorage.setItem(KEY, JSON.stringify(a.slice(0, 50))); return true; } catch (e) { toast('Could not save history in this browser.'); return false; } }
+  };
+  let tt; function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2600); }
+  const fmt = ts => new Date(ts).toLocaleString([], { day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit' });
+  const TYPE = { url:'URL', sms:'SMS', email:'Email' };
+
+  function save(type, r, preview) {
+    const h = store.get(); h.unshift({ id: Date.now() + Math.random(), ts: Date.now(), type, score: r.score, cls: r.cls, preview: preview.slice(0, 70) }); store.set(h);
+  }
+
+  /* ---------- views ---------- */
+  function buildScanners() {
+    for (const t of ['url', 'sms', 'email']) {
+      const c = CFG[t];
+      $('#view-' + t).innerHTML = '<h1>' + c.title + '</h1><p class="sub">' + c.sub + '</p><div class="glass">' +
+        (t === 'url' ? '<input type="text" id="in-url" placeholder="' + c.ph + '" maxlength="2000" autocomplete="off" spellcheck="false" aria-label="URL to analyze">'
+          : '<textarea id="in-' + t + '" placeholder="' + c.ph + '" maxlength="5000" aria-label="' + c.title + ' input"></textarea>') +
+        '<div class="row"><button class="btn pri" data-scan="' + t + '">Analyze</button><button class="btn" data-clear="' + t + '">Clear</button>' +
+        '<span class="label">Try a sample:</span>' + E.SAMPLES[t].map((s, i) => '<button class="chip ' + s.name.split(' ')[0] + '" data-sample="' + t + ':' + i + '">' + s.name + '</button>').join('') +
+        '</div></div><div class="result" id="out-' + t + '" aria-live="polite"></div>';
+    }
+  }
+
+  function renderResult(r, t, input) {
+    const col = color(r.cls), C = 2 * Math.PI * 54;
+    const ind = r.indicators.length ? '<ul class="ind">' + r.indicators.map(i =>
+      '<li><div class="h"><span>' + esc(i.label) + '</span><span class="w">+' + i.weight + '</span></div><p>' + esc(i.detail) + '</p>' +
+      (i.matches && i.matches.length ? '<p>Found: ' + i.matches.map(m => '<mark>' + esc(m) + '</mark>').join(' ') + '</p>' : '') +
+      '<div class="bar"><i style="width:' + Math.min(100, i.weight * 3) + '%"></i></div></li>').join('') + '</ul>'
+      : '<p class="sub" style="margin-top:8px">No known warning signs were found by these rules. That does not prove it is safe.</p>';
+    const head = r.cls === 'SAFE' ? 'No known warning signs found' : r.cls === 'SUSPICIOUS' ? 'Some warning signs found' : 'Many strong warning signs found';
+    return '<div class="glass"><div class="verdict"><div class="gauge"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="54"/><circle class="fg" cx="60" cy="60" r="54" stroke="' + col + '" stroke-dasharray="' + C + '" stroke-dashoffset="' + C + '" data-off="' + C * (1 - r.score / 100) + '"/></svg><div><b>' + r.score + '</b><span>out of 100</span></div></div>' +
+      '<div><span class="badge ' + bcls(r.cls) + '">' + r.cls + '</span><h2 style="margin-top:10px">' + head + '</h2><p class="sub" style="margin:0">' + (t === 'url' ? 'Checked: ' + esc(r.host) : 'Checked ' + input.length + ' characters.') + ' Preliminary indicator only.</p></div></div></div>' +
+      '<div class="res-grid"><div class="glass"><h2>Why this result? (AI-style explanation from rules)</h2>' + ind +
+      (r.highlighted ? '<h2 style="margin-top:18px">Highlighted warning signs</h2><div class="quote">' + r.highlighted + '</div>' : '') + '</div>' +
+      '<div class="glass"><h2>What you should do</h2><ul class="recs">' + r.recs.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul><p class="disc">' + esc(r.disclaimer) + '</p></div></div>';
+  }
+
+  function scan(t) {
+    const el = $('#in-' + t), out = $('#out-' + t), btn = $('[data-scan="' + t + '"]');
+    const val = el.value;
+    const r = t === 'url' ? E.analyzeURL(val) : E.analyzeText(val, t);
+    if (r.error) { out.innerHTML = '<div class="err" role="alert">' + esc(r.error) + '</div>'; el.focus(); return; }
+    btn.disabled = true; btn.textContent = 'Analyzing...';
+    const steps = ['Reading the content...', 'Checking warning signs...', 'Calculating risk score...']; let i = 0;
+    out.innerHTML = '<div class="glass load"><div class="spin"></div><b id="ls">' + steps[0] + '</b></div>';
+    const iv = setInterval(() => { const l = $('#ls'); if (l && ++i < steps.length) l.textContent = steps[i]; }, 380);
+    setTimeout(() => {
+      clearInterval(iv); out.innerHTML = renderResult(r, t, val.trim());
+      requestAnimationFrame(() => requestAnimationFrame(() => { const f = $('.fg', out); if (f) f.style.strokeDashoffset = f.dataset.off; }));
+      save(t, r, val.trim().replace(/\s+/g, ' ')); btn.disabled = false; btn.textContent = 'Analyze';
+      out.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 1150);
+  }
+
+  function dashboard() {
+    const h = store.get(), n = c => h.filter(x => x.cls === c).length, tot = h.length;
+    const S = n('SAFE'), U = n('SUSPICIOUS'), H = n('HIGH RISK');
+    const card = (cl, ico, v, l) => '<div class="glass stat"><span class="ic-wrap">' + ic(ico).replace('class="ic"', 'class="ic ' + cl + '"') + '</span><div><b>' + v + '</b><span>' + l + '</span></div></div>';
+    const C = 2 * Math.PI * 54; let off = 0;
+    const seg = [[S, '#22c55e'], [U, '#f59e0b'], [H, '#ef4444']].map(([v, c]) => { const len = tot ? C * v / tot : 0, s = '<circle cx="75" cy="75" r="54" stroke="' + c + '" stroke-dasharray="' + len + ' ' + (C - len) + '" stroke-dashoffset="' + -off + '"/>'; off += len; return s; }).join('');
+    const bars = ['url', 'sms', 'email'].map(t => { const v = h.filter(x => x.type === t).length; return '<div class="hbar"><span>' + TYPE[t] + '</span><div><i style="width:' + (tot ? v / tot * 100 : 0) + '%"></i></div><b>' + v + '</b></div>'; }).join('');
+    const rec = h.slice(0, 5).map(x => '<div class="act"><span class="badge ' + bcls(x.cls) + '">' + x.score + '</span><div class="t"><div>' + esc(x.preview) + '</div><small>' + TYPE[x.type] + ' · ' + fmt(x.ts) + ' · ' + x.cls + '</small></div></div>').join('');
+    $('#view-dashboard').innerHTML = '<h1>Welcome to ScamShield AI</h1><p class="sub">Check suspicious links, SMS and emails before you act. Your scan history stays in this browser only.</p>' +
+      '<div class="grid stats">' + card('c-all', 'scan', tot, 'Total scans') + card('c-safe', 'shield', S, 'Safe scans') + card('c-sus', 'alert', U, 'Suspicious scans') + card('c-bad', 'stop', H, 'High-risk scans') + '</div>' +
+      '<div class="grid two"><div class="glass"><h2>Risk breakdown</h2>' + (tot ? '<div class="donut"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="54" stroke="rgba(255,255,255,.08)"/>' + seg + '</svg><div class="leg"><div><i style="background:#22c55e"></i>Safe: ' + S + '</div><div><i style="background:#f59e0b"></i>Suspicious: ' + U + '</div><div><i style="background:#ef4444"></i>High risk: ' + H + '</div></div></div>' : '<p class="empty">No scans yet.</p>') + '</div>' +
+      '<div class="glass"><h2>Scans by type</h2>' + bars + '</div></div>' +
+      '<div class="glass"><h2>Recent scan activity</h2>' + (rec || '<p class="empty">Nothing scanned yet. Try a scanner, or run the built-in sample scans.</p>') +
+      '<div class="row"><button class="btn pri" data-go="url">Scan a URL</button><button class="btn" data-go="sms">Scan an SMS</button><button class="btn" data-go="email">Scan an email</button><button class="btn" data-demo>Run sample scans</button></div></div>';
+    document.querySelectorAll('.stat .ic').forEach(e => e.classList.add('x'));
+  }
+
+  function history() {
+    const h = store.get();
+    $('#view-history').innerHTML = '<h1>Scan History</h1><p class="sub">Saved only in this browser (LocalStorage). Only a short preview of each scan is kept.</p><div class="glass">' +
+      (h.length ? '<table><thead><tr><th>Date</th><th>Type</th><th>Risk score</th><th>Result</th><th>Preview</th></tr></thead><tbody>' + h.map(x => '<tr><td>' + fmt(x.ts) + '</td><td>' + TYPE[x.type] + '</td><td>' + x.score + '/100</td><td><span class="badge ' + bcls(x.cls) + '">' + x.cls + '</span></td><td class="p">' + esc(x.preview) + '</td></tr>').join('') + '</tbody></table>' : '<p class="empty">No scans saved yet.</p>') +
+      '<div class="row"><button class="btn" data-clearhist ' + (h.length ? '' : 'disabled') + '>Clear history</button></div></div>';
+  }
+
+  const TIPS = [['shield', 'OTP safety', ['Never share an OTP with anyone, even someone claiming to be from your bank.', 'An OTP is only for you to type into a page you opened yourself.', 'If someone asks for an OTP on a call, hang up.']],
+    ['scan', 'UPI fraud prevention', ['You never enter a UPI PIN to receive money.', 'Decline collect requests you did not expect.', 'Be wary of QR codes sent by buyers or strangers.']],
+    ['email', 'Phishing awareness', ['Check the sender address, not just the display name.', 'Hover over links to see the real address before tapping.', 'Be suspicious of urgency, threats and prizes.']],
+    ['tips', 'Password protection', ['Use a long, unique password for each important account.', 'Turn on two-step verification where available.', 'Use a password manager and never reuse your email password.']],
+    ['alert', 'If you were scammed', ['Call your bank right away and ask them to block the card or account.', 'Report on cybercrime.gov.in or call 1930 (India).', 'Change passwords and keep screenshots as evidence.']],
+    ['url', 'Safe link habits', ['Type official addresses yourself or use the official app.', 'Be careful with shortened links.', 'HTTPS alone does not mean a site is genuine.']]];
+  function tips() {
+    $('#view-tips').innerHTML = '<h1>Security Tips</h1><p class="sub">Simple habits that stop most scams.</p><div class="grid tips">' + TIPS.map(t => '<div class="glass">' + ic(t[0]) + '<h2>' + t[1] + '</h2><ul>' + t[2].map(x => '<li>' + x + '</li>').join('') + '</ul></div>').join('') + '</div>';
+  }
+
+  function go(v) {
+    document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id === 'view-' + v));
+    document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.go === v));
+    if (v === 'dashboard') dashboard(); if (v === 'history') history();
+    window.scrollTo({ top: 0 }); try { history_.replaceState(null, '', '#' + v); } catch (e) {}
+  }
+  const history_ = window.history;
+
+  document.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.go) go(b.dataset.go);
+    else if (b.dataset.scan) scan(b.dataset.scan);
+    else if (b.dataset.clear) { $('#in-' + b.dataset.clear).value = ''; $('#out-' + b.dataset.clear).innerHTML = ''; $('#in-' + b.dataset.clear).focus(); }
+    else if (b.dataset.sample) { const [t, i] = b.dataset.sample.split(':'); $('#in-' + t).value = E.SAMPLES[t][i].text; $('#out-' + t).innerHTML = ''; $('#in-' + t).focus(); }
+    else if (b.hasAttribute('data-clearhist')) { if (confirm('Delete all saved scan history from this browser?')) { try { localStorage.removeItem(KEY); } catch (x) {} history(); toast('History cleared.'); } }
+    else if (b.hasAttribute('data-demo')) {
+      for (const t of ['url', 'sms', 'email']) for (const s of E.SAMPLES[t]) { const r = t === 'url' ? E.analyzeURL(s.text) : E.analyzeText(s.text, t); save(t, r, 'Sample: ' + s.text); }
+      dashboard(); toast('Added 9 sample scans.');
+    }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey || e.target.id === 'in-url')) { const m = /^in-(url|sms|email)$/.exec(e.target.id || ''); if (m) { e.preventDefault(); scan(m[1]); } }
+  });
+
+  $('#logo').innerHTML = ic('shield').replace('class="ic"', 'class="ic" style="color:#fff"');
+  $('#nav').innerHTML = NAV.map(n => '<button data-go="' + n[0] + '">' + ic(n[2]) + n[1] + '</button>').join('');
+  buildScanners(); tips();
+  const start = location.hash.slice(1); go(NAV.some(n => n[0] === start) ? start : 'dashboard');
+})();
+</script>
 </body>
 </html>
