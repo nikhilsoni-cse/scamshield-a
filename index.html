@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'">
+<title>ScamShield AI - Scam &amp; Phishing Checker</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="orbs" aria-hidden="true"></div>
+<aside class="side">
+  <div class="brand"><span class="logo" id="logo"></span><div><b>ScamShield AI</b><small>Pause. Scan. Stay safe.</small></div></div>
+  <nav id="nav" aria-label="Main"></nav>
+  <p class="side-note">Runs fully in your browser. Nothing you paste is sent anywhere or opened.</p>
+</aside>
+<main>
+  <div class="notice" role="note"><b>Demo prototype.</b> Results come from transparent rules, not a verified AI model. Never type real OTPs, passwords, UPI PINs or bank details here.</div>
+  <section id="view-dashboard" class="view"></section>
+  <section id="view-url" class="view"></section>
+  <section id="view-sms" class="view"></section>
+  <section id="view-email" class="view"></section>
+  <section id="view-history" class="view"></section>
+  <section id="view-tips" class="view"></section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="js/engine.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
